@@ -1,0 +1,34 @@
+# 依赖
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+venv/
+env/
+
+# 环境变量（含 API Key，不进镜像）
+.env
+.env.*
+
+# 数据库文件（运行时挂载）
+*.db
+*.db-shm
+*.db-wal
+
+# 日志
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 工作文件
+.workbuddy/
+deliverables/
+nul
+test_data.js
+test_data.json
+.git/
+.gitignore

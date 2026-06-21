@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+env/
+
+# 环境变量（含 API Key！）
+.env
+.env.*
+!.env.example
+
+# 数据库文件
+*.db
+*.db-shm
+*.db-wal
+
+# 日志（定时写盘目录）
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker 数据卷
+nginx/ssl/

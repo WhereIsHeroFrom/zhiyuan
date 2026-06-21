@@ -1,0 +1,50 @@
+version: "3.8"
+
+services:
+  # ── 智愿后端 ─────────────────────────────────────────────
+  zhiyuan-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zhiyuan-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"   # 仅本机可访问，Nginx 反代
+    env_file:
+      - .env.production
+    volumes:
+      - zhiyuan-data:/app/data    # SQLite 数据库持久化
+      - zhiyuan-logs:/app/logs    # 日志持久化
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - zhiyuan-net
+
+  # ── Nginx 反向代理 ──────────────────────────────────────
+  zhiyuan-nginx:
+    image: nginx:alpine
+    container_name: zhiyuan-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro          # SSL 证书（可选）
+    depends_on:
+      zhiyuan-api:
+        condition: service_healthy
+    networks:
+      - zhiyuan-net
+
+volumes:
+  zhiyuan-data:
+  zhiyuan-logs:
+
+networks:
+  zhiyuan-net:
+    driver: bridge

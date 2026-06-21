@@ -1,0 +1,18 @@
+# ── 智愿后端 Python 依赖 ──────────────────────────────────
+#  核心
+fastapi>=0.100.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0
+
+# 认证
+bcrypt>=4.0
+PyJWT>=2.8
+
+# 数据库
+mysql-connector-python>=8.0
+
+# LLM
+openai>=1.0
+
+# 配置
+python-dotenv>=1.0
